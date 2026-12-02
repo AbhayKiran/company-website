@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quillora - Reliable technology services for growing businesses.">
+  <title>Quillora | Company Landing Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="logo">Quil<span>lora</span></a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation">
+        <span></span>
+      </label>
+
+      <nav class="nav-menu">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#contact" class="nav-cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">Technology Partner for Modern Businesses</p>
+        <h1>Build, Automate and Scale with Confidence</h1>
+        <p class="hero-text">
+          We help companies modernize their infrastructure, streamline delivery
+          and launch reliable digital products faster, with a team that
+          treats your goals as its own.
+        </p>
+        <div class="hero-buttons">
+          <a href="#contact" class="btn btn-primary">Get Started</a>
+          <a href="#services" class="btn btn-outline">Our Services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div class="about-text">
+          <h2 class="section-title">About Us</h2>
+          <p>
+            Quillora is a technology company founded on a simple idea:
+            great software and dependable infrastructure should be accessible
+            to every business, not just the largest ones.
+          </p>
+          <p>
+            Our engineers combine development, cloud and DevOps expertise to
+            deliver solutions that are secure, maintainable and ready to grow.
+            We work closely with each client to understand their challenges
+            and turn them into measurable results.
+          </p>
+        </div>
+        <div class="about-stats">
+          <div class="stat"><strong>10+</strong><span>Years of Experience</span></div>
+          <div class="stat"><strong>250+</strong><span>Projects Delivered</span></div>
+          <div class="stat"><strong>120+</strong><span>Happy Clients</span></div>
+          <div class="stat"><strong>24/7</strong><span>Support Available</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title center">Our Services</h2>
+        <p class="section-subtitle">Practical solutions designed around your business needs.</p>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">&#9881;</div>
+            <h3>Web Development</h3>
+            <p>Fast, responsive and secure websites and web applications tailored to your brand and audience.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">&#9729;</div>
+            <h3>Cloud &amp; DevOps</h3>
+            <p>CI/CD pipelines, containerization and cloud infrastructure that make deployments safe and repeatable.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">&#9873;</div>
+            <h3>IT Consulting</h3>
+            <p>Strategic guidance on architecture, tooling and process to help your technology team work smarter.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-us" class="section">
+      <div class="container">
+        <h2 class="section-title center">Why Choose Us</h2>
+        <p class="section-subtitle">What sets us apart from the rest.</p>
+
+        <div class="features">
+          <div class="feature">
+            <h3>Experienced Team</h3>
+            <p>Certified engineers with years of real-world delivery experience.</p>
+          </div>
+          <div class="feature">
+            <h3>Transparent Pricing</h3>
+            <p>Clear proposals and no hidden costs, so you always know what to expect.</p>
+          </div>
+          <div class="feature">
+            <h3>Quality &amp; Security</h3>
+            <p>Best practices built into every project from the first line of code.</p>
+          </div>
+          <div class="feature">
+            <h3>Dedicated Support</h3>
+            <p>Responsive help whenever you need it, long after launch.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section-alt">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <h2 class="section-title">Contact Us</h2>
+          <p>Have a project in mind? Send us a message and we will reply within one business day.</p>
+          <ul class="contact-list">
+            <li><strong>Email:</strong> hello@quillora.example</li>
+            <li><strong>Phone:</strong> +1 (555) 123-4567</li>
+            <li><strong>Address:</strong> 100 Business Avenue, Suite 200, Your City</li>
+          </ul>
+        </div>
+
+        <form class="contact-form" action="/api/contact" method="post">
+          <div id="contact-success" class="form-alert success" role="status">
+            Thank you! Your message has been received. We will reply within one business day.
+          </div>
+          <div id="contact-error" class="form-alert error" role="alert">
+            Sorry, something went wrong. Please check your details and try again.
+          </div>
+
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your name" maxlength="100" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" maxlength="254" required>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="How can we help?" maxlength="2000" required></textarea>
+
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="logo logo-light">Quil<span>lora</span></a>
+        <p class="footer-text">Reliable technology services for growing businesses.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Choose Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Get in Touch</h4>
+        <ul>
+          <li>hello@quillora.example</li>
+          <li>+1 (555) 123-4567</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Quillora. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
