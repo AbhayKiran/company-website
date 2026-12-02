@@ -134,11 +134,19 @@ pipeline {
                 stage('Verify Deployment') {
                     steps {
                         withCredentials([
+                            usernamePassword(
+                                credentialsId: "${DOCKERHUB_CREDENTIAL_ID}",
+                                usernameVariable: 'DH_USER',
+                                passwordVariable: 'DH_PASS'
+                            ),
                             string(credentialsId: "${POSTGRES_PASS_CREDENTIAL_ID}", variable: 'POSTGRES_PASSWORD')
                         ]) {
                             sh '''
+                                export WEB_IMAGE="${DH_USER}/${DH_REPO}:${IMAGE_TAG}"
+                                export API_IMAGE="${DH_USER}/${DH_REPO}-api:${IMAGE_TAG}"
+
                                 docker compose ps
-                
+
                                 for i in 1 2 3 4 5 6; do
                                     if curl -fsS "http://localhost:${HOST_PORT}/" > /dev/null && \
                                        curl -fsS "http://localhost:${HOST_PORT}/api/health"; then
@@ -149,7 +157,7 @@ pipeline {
                                     echo "Waiting for application to start (attempt $i/6)..."
                                     sleep 5
                                 done
-                
+
                                 echo "Deployment verification failed."
                                 docker compose logs --tail=50
                                 exit 1
@@ -157,6 +165,7 @@ pipeline {
                         }
                     }
                 }
+            }
 
             post {
                 always {
