@@ -133,27 +133,30 @@ pipeline {
 
                 stage('Verify Deployment') {
                     steps {
-                        sh '''
-                            docker compose ps
-
-                            for i in 1 2 3 4 5 6; do
-                                if curl -fsS "http://localhost:${HOST_PORT}/" > /dev/null && \
-                                   curl -fsS "http://localhost:${HOST_PORT}/api/health"; then
-                                    echo ""
-                                    echo "Deployment verified: website, API and database are working."
-                                    exit 0
-                                fi
-                                echo "Waiting for application to start (attempt $i/6)..."
-                                sleep 5
-                            done
-
-                            echo "Deployment verification failed."
-                            docker compose logs --tail=50
-                            exit 1
-                        '''
+                        withCredentials([
+                            string(credentialsId: "${POSTGRES_PASS_CREDENTIAL_ID}", variable: 'POSTGRES_PASSWORD')
+                        ]) {
+                            sh '''
+                                docker compose ps
+                
+                                for i in 1 2 3 4 5 6; do
+                                    if curl -fsS "http://localhost:${HOST_PORT}/" > /dev/null && \
+                                       curl -fsS "http://localhost:${HOST_PORT}/api/health"; then
+                                        echo ""
+                                        echo "Deployment verified: website, API and database are working."
+                                        exit 0
+                                    fi
+                                    echo "Waiting for application to start (attempt $i/6)..."
+                                    sleep 5
+                                done
+                
+                                echo "Deployment verification failed."
+                                docker compose logs --tail=50
+                                exit 1
+                            '''
+                        }
                     }
                 }
-            }
 
             post {
                 always {
