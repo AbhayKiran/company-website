@@ -10,14 +10,15 @@ pipeline {
     }
 
     environment {
-        // Only credential IDs live here. They are names, not secrets.
-        // Create each one in Jenkins (see README.md for the full table).
-        DOCKERHUB_CREDENTIAL_ID      = 'dockerhub-credentials'     // Username with password
-        GITHUB_CREDENTIAL_ID         = 'git-access'                // Username with password
-        GITHUB_URL_CREDENTIAL_ID     = 'github-repo-url'           // Secret text
-        DOCKERHUB_REPO_CREDENTIAL_ID = 'dockerhub-repository'      // Secret text
-        POSTGRES_USER_CREDENTIAL_ID  = 'postgres-user'             // Secret text
-        POSTGRES_PASS_CREDENTIAL_ID  = 'postgres-password'         // Secret text
+        // Credential IDs (names only, not secrets). Create these in Jenkins.
+        DOCKERHUB_CREDENTIAL_ID     = 'dockerhub-credentials'   // Username with password
+        GITHUB_CREDENTIAL_ID        = 'git-access'              // Username with password
+        POSTGRES_PASS_CREDENTIAL_ID = 'postgres-password'       // Secret text
+
+        // Normal settings (not secrets, safe to be in Git)
+        GITHUB_REPO_URL = 'https://github.com/AbhayKiran/company-website.git'
+        DH_REPO         = 'company-website'
+        POSTGRES_USER   = 'companyuser'
 
         IMAGE_TAG = "${BUILD_NUMBER}"
         HOST_PORT = '9090'
@@ -33,22 +34,17 @@ pipeline {
 
                 stage('Fetch GitHub Repository') {
                     steps {
-                        withCredentials([string(credentialsId: "${GITHUB_URL_CREDENTIAL_ID}", variable: 'REPO_URL')]) {
-                            git url: env.REPO_URL, branch: 'main', credentialsId: "${GITHUB_CREDENTIAL_ID}"
-                        }
+                        git url: "${GITHUB_REPO_URL}", branch: 'main', credentialsId: "${GITHUB_CREDENTIAL_ID}"
                     }
                 }
 
                 stage('Build Docker Images') {
                     steps {
-                        withCredentials([
-                            usernamePassword(
-                                credentialsId: "${DOCKERHUB_CREDENTIAL_ID}",
-                                usernameVariable: 'DH_USER',
-                                passwordVariable: 'DH_PASS'
-                            ),
-                            string(credentialsId: "${DOCKERHUB_REPO_CREDENTIAL_ID}", variable: 'DH_REPO')
-                        ]) {
+                        withCredentials([usernamePassword(
+                            credentialsId: "${DOCKERHUB_CREDENTIAL_ID}",
+                            usernameVariable: 'DH_USER',
+                            passwordVariable: 'DH_PASS'
+                        )]) {
                             sh '''
                                 docker build -t "${DH_USER}/${DH_REPO}:${IMAGE_TAG}" -t "${DH_USER}/${DH_REPO}:latest" .
                                 docker build -t "${DH_USER}/${DH_REPO}-api:${IMAGE_TAG}" -t "${DH_USER}/${DH_REPO}-api:latest" ./api
@@ -71,14 +67,11 @@ pipeline {
 
                 stage('Push Images to Docker Hub') {
                     steps {
-                        withCredentials([
-                            usernamePassword(
-                                credentialsId: "${DOCKERHUB_CREDENTIAL_ID}",
-                                usernameVariable: 'DH_USER',
-                                passwordVariable: 'DH_PASS'
-                            ),
-                            string(credentialsId: "${DOCKERHUB_REPO_CREDENTIAL_ID}", variable: 'DH_REPO')
-                        ]) {
+                        withCredentials([usernamePassword(
+                            credentialsId: "${DOCKERHUB_CREDENTIAL_ID}",
+                            usernameVariable: 'DH_USER',
+                            passwordVariable: 'DH_PASS'
+                        )]) {
                             sh '''
                                 docker push "${DH_USER}/${DH_REPO}:${IMAGE_TAG}"
                                 docker push "${DH_USER}/${DH_REPO}:latest"
@@ -106,9 +99,7 @@ pipeline {
 
                 stage('Fetch Compose File') {
                     steps {
-                        withCredentials([string(credentialsId: "${GITHUB_URL_CREDENTIAL_ID}", variable: 'REPO_URL')]) {
-                            git url: env.REPO_URL, branch: 'main', credentialsId: "${GITHUB_CREDENTIAL_ID}"
-                        }
+                        git url: "${GITHUB_REPO_URL}", branch: 'main', credentialsId: "${GITHUB_CREDENTIAL_ID}"
                     }
                 }
 
@@ -120,8 +111,6 @@ pipeline {
                                 usernameVariable: 'DH_USER',
                                 passwordVariable: 'DH_PASS'
                             ),
-                            string(credentialsId: "${DOCKERHUB_REPO_CREDENTIAL_ID}", variable: 'DH_REPO'),
-                            string(credentialsId: "${POSTGRES_USER_CREDENTIAL_ID}", variable: 'POSTGRES_USER'),
                             string(credentialsId: "${POSTGRES_PASS_CREDENTIAL_ID}", variable: 'POSTGRES_PASSWORD')
                         ]) {
                             sh '''
